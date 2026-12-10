@@ -21,7 +21,7 @@ export class UserController {
                 const status: StatusCode = 200;
                 response.status(status).send(data);
             }
-        }catch (e) {
+        }catch (e: any) {
             const status: StatusCode = 500;
             response.status(status).send();
         }

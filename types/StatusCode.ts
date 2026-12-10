@@ -1,1 +1,1 @@
-export type StatusCode = 200 | 400 | 403 | 404 | 500 | 503 | 504;
+export type StatusCode = 200 | 201 | 203 | 400 | 403 | 404 | 500 | 503 | 504;

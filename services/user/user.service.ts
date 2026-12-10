@@ -2,6 +2,8 @@ import { ClientResponseError } from "pocketbase";
 import { pb } from "../../lib/pocketbase";
 import { ResponseError } from "../../types/ResponseError";
 import { UserDTO } from "./userDTO";
+import { ResponseMessage } from "../../types/ResponseMessage";
+import { StatusCode } from "../../types/StatusCode";
 
 type UserRecord = {
     id: string;
@@ -31,16 +33,32 @@ export class UserService {
 
             return mapUser(user);
         } catch (e) {
-            if (e instanceof ClientResponseError) {
-                console.error("PocketBase GetUserInfo failed:", e.status, e.message, e.response);
-            } else {
-                console.error("PocketBase GetUserInfo failed:", e);
-            }
 
             return {
                 name: "DB_ERROR",
                 text: "Something went wrong, try again later"
             };
+        }
+    }
+
+    static async CreateNewUser(email: string, password: string, name: string): Promise<string | null> {
+        try {
+            if (email && password && name) {
+
+                const newUser = await pb.collection("users").create({
+                    email: email,
+                    password: password,
+                    passwordConfirm: password,
+                    name: name
+                });
+
+                return newUser.id;
+            } else {
+
+                return null;
+            }
+        }catch (e: unknown) {
+            throw e;
         }
     }
 }

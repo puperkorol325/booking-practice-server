@@ -1,7 +1,7 @@
 import { StatusCode } from "./StatusCode";
 
-export type ResponseMessage = {
-    status: StatusCode;
-    data: any;
+export type ResponseMessage<T> = {
+    status?: StatusCode;
+    data?: T | any;
     error?: string;
 }

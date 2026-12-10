@@ -1,5 +1,3 @@
-import { File } from "node:buffer";
-
 export type UserDTO =  {
     id: string;
     password?: string;
